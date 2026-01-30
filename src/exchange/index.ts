@@ -1,4 +1,4 @@
 export * from "./api";
 export * from "./config";
-export * from "./solana";
+export * from "./trezoa";
 export * from "./utils";

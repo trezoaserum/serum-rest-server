@@ -23,9 +23,9 @@ DEBUG=js:* yarn start
 # Configuration
 
 Server configurations are managed with [dotenv](https://www.npmjs.com/package/dotenv). A default configuration is
-provided in `.env.development`. The server looks for solana private keys in the file specified by the `SECRETS_FILE`
+provided in `.env.development`. The server looks for trezoa private keys in the file specified by the `SECRETS_FILE`
 config. Without any further configuration to permission the server, create a file with following format, replacing
-`"your_bs58_private_key"` with your base58 encoded solana private key (which you can export from sollet.io).
+`"your_bs58_private_key"` with your base58 encoded trezoa private key (which you can export from sollet.io).
 
 ```json
 {

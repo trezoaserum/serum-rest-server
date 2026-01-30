@@ -8,7 +8,7 @@ import {
   PublicKey,
   RpcResponseAndContext,
   Transaction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import {
   Coin,
   Dir,
@@ -42,8 +42,8 @@ import {
   OpenOrders,
   Orderbook,
   TokenInstructions,
-} from "@project-serum/serum";
-import { Order as SerumOrder } from "@project-serum/serum/lib/market";
+} from "@trezoa-serum/serum";
+import { Order as SerumOrder } from "@trezoa-serum/serum/lib/market";
 import { Buffer } from "buffer";
 import BN from "bn.js";
 import {
@@ -52,15 +52,15 @@ import {
   parseMintData,
   parseTokenAccountData,
 } from "./utils";
-import { OrderParams } from "@project-serum/serum/lib/market";
+import { OrderParams } from "@trezoa-serum/serum/lib/market";
 import { BLOCKHASH_CACHE_TIME, DEFAULT_TIMEOUT } from "../config";
 import {
   createRpcRequest,
   GetMultipleAccountsAndContextRpcResult,
   RpcRequest,
   signAndSerializeTransaction,
-} from "./solana";
-import { WRAPPED_SOL_MINT } from "@project-serum/serum/lib/token-instructions";
+} from "./trezoa";
+import { WRAPPED_SOL_MINT } from "@trezoa-serum/serum/lib/token-instructions";
 import { parse as urlParse } from "url";
 import bs58 from "bs58";
 
@@ -452,7 +452,7 @@ export class SerumApi {
         } catch (e) {
           done = true;
           logger.info(
-            `awaitTransactionSignature encountered error setting up solana onSignature callback:\ntxid ${txid}\n${JSON.stringify(
+            `awaitTransactionSignature encountered error setting up trezoa onSignature callback:\ntxid ${txid}\n${JSON.stringify(
               result
             )}`
           );
@@ -644,7 +644,7 @@ export class SerumApi {
     );
     const owner = this._account;
     let payer;
-    if (coin === "SOL" && side === Dir.S) {
+    if (coin === "TRZ" && side === Dir.S) {
       payer = this._publicKey;
     } else if (side === Dir.S) {
       payer = (await this.getTokenAccounts(coin, 600))[0].pubkey;
@@ -1069,15 +1069,15 @@ export class SerumApi {
       }
       accountsByCoin[coin].tokenAccounts.push(tokenAccount.pubkey);
     }
-    if (!("SOL" in accountsByCoin)) {
-      accountsByCoin["SOL"] = {
+    if (!("TRZ" in accountsByCoin)) {
+      accountsByCoin["TRZ"] = {
         mint: WRAPPED_SOL_MINT,
         tokenAccounts: [],
         openOrdersAccounts: {},
       };
     }
-    accountsByCoin["SOL"].tokenAccounts.push(this._publicKey);
-    accountsByCoin["SOL"].mint = TokenInstructions.WRAPPED_SOL_MINT;
+    accountsByCoin["TRZ"].tokenAccounts.push(this._publicKey);
+    accountsByCoin["TRZ"].mint = TokenInstructions.WRAPPED_SOL_MINT;
 
     const coins = Object.keys(accountsByCoin);
     const accountContents = await Promise.all(
@@ -1141,7 +1141,7 @@ export class SerumApi {
         if (accountValue === null) {
           continue;
         }
-        if (coin === "SOL") {
+        if (coin === "TRZ") {
           total += (accountValue.lamports ?? 0) / LAMPORTS_PER_SOL;
           free += total;
         } else {
@@ -1341,10 +1341,10 @@ export class SerumApi {
         openOrders.baseTokenFree.gt(new BN("0")) ||
         openOrders.quoteTokenFree.gt(new BN("0"))
       ) {
-        // spl-token accounts to which to send the proceeds from trades
+        // tpl-token accounts to which to send the proceeds from trades
         let baseTokenAccount;
         let quoteTokenAccount;
-        if (coin == "SOL") {
+        if (coin == "TRZ") {
           const priceCurrencyTokenAccount = await this.getTokenAccounts(
             priceCurrency,
             60

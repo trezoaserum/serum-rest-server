@@ -4,9 +4,9 @@ import {
   PublicKey,
   SystemProgram,
   Transaction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import BufferLayout from "buffer-layout";
-import { TokenInstructions } from "@project-serum/serum";
+import { TokenInstructions } from "@trezoa-serum/serum";
 import BN from "bn.js";
 
 export const ACCOUNT_LAYOUT = BufferLayout.struct([

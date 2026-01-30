@@ -1,4 +1,4 @@
-import { Account, Blockhash, Connection, Transaction } from "@solana/web3.js";
+import { Account, Blockhash, Connection, Transaction } from "@trezoa/web3.js";
 import fetch, { Response } from "node-fetch";
 import jayson from "jayson/lib/client/browser";
 import { sleep } from "../utils";
